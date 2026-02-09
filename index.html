@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>چت‌بات دارویی</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -10,10 +11,11 @@
 <body>
 
     <div class="chat-container">
-        <h2>💊 چت‌بات دارویی</h2>
-        <div id="chat-box"></div>
+        <div class="chat-header">💊 چت‌بات دارویی</div>
 
-        <div class="input-area">
+        <div id="chat-box" class="chat-box"></div>
+
+        <div class="chat-input">
             <input type="text" id="userInput" placeholder="نام دارو را وارد کنید...">
             <button onclick="sendMessage()">ارسال</button>
         </div>

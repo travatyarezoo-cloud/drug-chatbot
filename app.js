@@ -1,49 +1,42 @@
-let drugs = [];
+let drugs = {};
 
 fetch("drugs.json")
-    .then(response => response.json())
+    .then(res => res.json())
     .then(data => {
         drugs = data;
-        welcomeMessage();
+        addBotMessage("سلام 👋\nمن چت‌بات دارویی هستم.\nنام یک دارو رو بنویس تا توضیحش رو بگم 💊");
     });
 
-function welcomeMessage() {
-    addMessage(
-        "سلام 👋<br>به چت‌بات دارویی خوش آمدید 💊<br>نام دارو را وارد کنید تا توضیحات آن نمایش داده شود.<br><small>⚠️ این سامانه جایگزین پزشک یا داروساز نیست.</small>",
-        "bot"
-    );
-}
-
 function sendMessage() {
-    let input = document.getElementById("userInput");
-    let userText = input.value.trim();
-    if (userText === "") return;
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+    if (!text) return;
 
-    addMessage(userText, "user");
+    addUserMessage(text);
 
-    let normalized = userText.replace(/\s/g, "");
-
-    let found = drugs.find(d =>
-        d.name.replace(/\s/g, "") === normalized
-    );
-
-    if (found) {
-        addMessage(
-            `<b>${found.name}</b><br>${found.description}<br>${found.usage}<br><small>⚠️ مصرف بدون نظر پزشک توصیه نمی‌شود.</small>`,
-            "bot"
-        );
+    const drug = drugs[text];
+    if (drug) {
+        addBotMessage(`📌 ${drug.name}\n\n🩺 کاربرد: ${drug.usage}`);
     } else {
-        addMessage("❌ اطلاعاتی درباره این دارو موجود نیست.", "bot");
+        addBotMessage("❌ متأسفم، این دارو در لیست من نیست.");
     }
 
     input.value = "";
 }
 
-function addMessage(text, sender) {
-    let chatBox = document.getElementById("chat-box");
-    let div = document.createElement("div");
-    div.className = sender;
-    div.innerHTML = text;
-    chatBox.appendChild(div);
-    chatBox.scrollTop = chatBox.scrollHeight;
+function addUserMessage(text) {
+    addMessage(text, "user");
+}
+
+function addBotMessage(text) {
+    addMessage(text, "bot");
+}
+
+function addMessage(text, type) {
+    const box = document.getElementById("chat-box");
+    const div = document.createElement("div");
+    div.className = `message ${type}`;
+    div.innerText = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
 }
